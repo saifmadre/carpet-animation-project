@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+This project is a Next.js App Router site that renders a GSAP-powered carpet animation.
 
-## Getting Started
+## Local development
 
-First, run the development server:
+Install dependencies and start the dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Vercel deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This repo is now configured for the standard Vercel + Next.js deployment flow:
 
-## Learn More
+- No `output: 'export'`
+- No GitHub Pages `basePath`
+- No global `images.unoptimized`
+- A pinned `turbopack.root` so builds stay scoped to this app directory
 
-To learn more about Next.js, take a look at the following resources:
+To deploy:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this folder to a Git provider supported by Vercel.
+2. Import the repository into Vercel.
+3. Keep the detected framework preset as `Next.js`.
+4. Leave the build settings at their defaults unless your team has custom env vars to add.
+5. Deploy.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+- `npm run dev` starts the local development server.
+- `npm run build` creates a production build.
+- `npm run start` serves the production build locally.
+- `npm run lint` runs ESLint.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## References
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying)
+- [Next.js `basePath` config](https://nextjs.org/docs/app/api-reference/config/next-config-js/basePath)
+- [Next.js Turbopack `root` config](https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory)
+- [Vercel Next.js framework docs](https://vercel.com/docs/frameworks/nextjs)
